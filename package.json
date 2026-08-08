@@ -1,0 +1,20 @@
+{
+  "name": "openlnrs",
+  "version": "0.1.0",
+  "description": "Open-source, config-driven scrollytelling engine for presenting a Local Nature Recovery Strategy (LNRS)",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.2.0",
+    "scrollama": "^3.2.0"
+  },
+  "devDependencies": {
+    "vite": "^8.2.1"
+  }
+}

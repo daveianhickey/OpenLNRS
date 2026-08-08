@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/daveianhickey/OpenLNRS/schema/config.schema.json",
+  "title": "OpenLNRS deployment config",
+  "description": "A single OpenLNRS deployment: one region, a shared pool of chapters, and one or more audience paths that reorder and reframe those chapters. See docs/config-schema.md for the narrative documentation.",
+  "type": "object",
+  "required": ["version", "region", "map", "chapters", "paths"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": {
+      "type": "string",
+      "const": "1",
+      "description": "Config format version. Currently always \"1\"."
+    },
+    "region": { "$ref": "#/$defs/region" },
+    "map": { "$ref": "#/$defs/mapSetup" },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/chapter" }
+    },
+    "paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/path" }
+    }
+  },
+  "$defs": {
+    "region": {
+      "type": "object",
+      "description": "The geographic area this deployment covers. Conceptually compatible with (but not coupled to) other systems' notion of an LNRS region: a name, a boundary, and attribution for where the boundary and content came from.",
+      "required": ["id", "name", "boundary", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "disclaimer": {
+          "type": "string",
+          "description": "Shown in the UI when present. The shipped fixture uses this to state that its region is fictional."
+        },
+        "boundary": {
+          "type": "object",
+          "description": "Region boundary. A bbox is sufficient; a real deployment may also point at a boundary polygon it ships as a map source.",
+          "required": ["bbox"],
+          "additionalProperties": false,
+          "properties": {
+            "bbox": {
+              "type": "array",
+              "description": "[west, south, east, north] in WGS84 lon/lat.",
+              "items": { "type": "number" },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "description": "Where the region's boundary and content came from, for attribution.",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "attribution": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "mapSetup": {
+      "type": "object",
+      "description": "Basemap style plus the deployment's own data sources and layers, passed through to MapLibre GL JS.",
+      "required": ["style"],
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "type": ["string", "object"],
+          "description": "MapLibre style: a style URL or an inline style object."
+        },
+        "sources": {
+          "type": "object",
+          "description": "MapLibre source specifications, keyed by source id, added on map load.",
+          "additionalProperties": { "type": "object" }
+        },
+        "layers": {
+          "type": "array",
+          "description": "MapLibre layer specifications added on map load, in order. Any layer id referenced by a chapter's map.layers list is treated as story-toggleable: visible while an active chapter lists it, hidden otherwise. Layers never referenced by any chapter keep their own visibility.",
+          "items": { "type": "object", "required": ["id"] }
+        }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "description": "The atomic unit of content: one scrollable narrative section with a map state.",
+      "required": ["id", "title", "body", "map"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "body": {
+          "type": "array",
+          "description": "Narrative text, one string per paragraph. Plain text only.",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "tags": {
+          "type": "array",
+          "description": "Arbitrary codes or tags for this chapter (e.g. a real deployment's priority/measure codes). Opaque to the engine; rendered as labels.",
+          "items": { "type": "string" }
+        },
+        "map": { "$ref": "#/$defs/mapState" }
+      }
+    },
+    "mapState": {
+      "type": "object",
+      "description": "The map state the engine transitions to when this chapter scrolls into view.",
+      "required": ["center", "zoom"],
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "type": "array",
+          "description": "[lon, lat] in WGS84.",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "zoom": { "type": "number" },
+        "bearing": { "type": "number" },
+        "pitch": { "type": "number" },
+        "layers": {
+          "type": "array",
+          "description": "Ids of story-toggleable layers visible during this chapter. Toggleable layers not listed here are hidden while this chapter is active.",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "path": {
+      "type": "object",
+      "description": "An ordered sequence of chapter references plus framing text for one audience. Paths reorder and reframe the shared chapter pool; they do not own chapters.",
+      "required": ["id", "kind", "label", "title", "framing", "chapters"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["baseline", "audience"],
+          "description": "\"baseline\" is the neutral explainer path offered as a skip option on the audience gate; \"audience\" paths are the gate's main choices."
+        },
+        "label": {
+          "type": "string",
+          "description": "What the reader clicks on the audience gate (e.g. \"a resident\")."
+        },
+        "title": {
+          "type": "string",
+          "description": "Heading shown at the top of the path."
+        },
+        "framing": {
+          "type": "object",
+          "description": "Audience-facing framing wrapped around the chapter sequence: hook (why this matters to you) → bridge (how that connects to the strategy) → action (what you can do next).",
+          "required": ["hook", "bridge", "action"],
+          "additionalProperties": false,
+          "properties": {
+            "hook": { "type": "string", "minLength": 1 },
+            "bridge": { "type": "string", "minLength": 1 },
+            "action": { "type": "string", "minLength": 1 }
+          }
+        },
+        "chapters": {
+          "type": "array",
+          "description": "Ordered chapter ids. Every id must exist in the top-level chapters list.",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}
