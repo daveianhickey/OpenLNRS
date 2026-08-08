@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Wickton" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-38.08, 44.00],
+            [-38.02, 44.02],
+            [-37.99, 43.98],
+            [-38.04, 43.95],
+            [-38.09, 43.97],
+            [-38.08, 44.00]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Netherbramble" },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-38.18, 44.08]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Foxcombe" },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-37.78, 44.10]
+      }
+    }
+  ]
+}

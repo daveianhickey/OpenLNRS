@@ -1,0 +1,255 @@
+:root {
+  --ink: #1e2a22;
+  --ink-soft: #4a5a50;
+  --paper: #fbfaf6;
+  --accent: #2f7d3a;
+  --accent-deep: #1f5c2b;
+  --card-shadow: 0 2px 24px rgba(20, 35, 25, 0.18);
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Map sits behind everything, full viewport */
+#map {
+  position: fixed;
+  inset: 0;
+}
+
+/* ---- Audience gate ---- */
+
+.gate[hidden] {
+  display: none;
+}
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(20, 32, 24, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.gate-panel {
+  max-width: 34rem;
+  padding: 2.5rem 2.75rem;
+  background: var(--paper);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+}
+
+.gate-region {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.gate-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+
+.gate-intro {
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+}
+
+.gate-prompt {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.gate-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.gate-choice {
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--accent-deep);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--accent-deep);
+  font-weight: 700;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.gate-choice:hover,
+.gate-choice:focus-visible {
+  background: var(--accent-deep);
+  color: #fff;
+}
+
+.gate-skip {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  text-decoration: underline;
+}
+
+.gate-disclaimer,
+.story-disclaimer {
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid #ddd8cc;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Story column ---- */
+
+#story {
+  position: relative;
+  z-index: 5;
+  width: min(30rem, 88vw);
+  margin: 0 0 0 clamp(1rem, 6vw, 5rem);
+  padding: 4rem 0 6rem;
+}
+
+.story-header,
+.story-footer,
+.chapter {
+  padding: 1.75rem 2rem;
+  background: rgba(251, 250, 246, 0.94);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+}
+
+.story-header {
+  margin-bottom: 45vh;
+}
+
+.story-region {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.story-title {
+  margin: 0 0 1rem;
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+
+.story-hook {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.story-bridge {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.story-scroll-cue {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--accent-deep);
+}
+
+.chapter {
+  margin-bottom: 60vh;
+  opacity: 0.55;
+  transition: opacity 250ms ease;
+}
+
+.chapter.is-active {
+  opacity: 1;
+}
+
+.chapter-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.chapter-tags {
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chapter-tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
+  background: #e4ead9;
+  color: var(--accent-deep);
+  font-size: 0.75rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.chapter-body {
+  margin: 0 0 0.9rem;
+  line-height: 1.55;
+}
+
+.chapter-body:last-child {
+  margin-bottom: 0;
+}
+
+.story-footer {
+  margin-top: 10vh;
+}
+
+.story-action {
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.story-switch {
+  padding: 0.7rem 1.1rem;
+  border: none;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.story-switch:hover,
+.story-switch:focus-visible {
+  background: var(--accent-deep);
+}
+
+.load-error {
+  padding: 2rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+}
+
+@media (max-width: 640px) {
+  #story {
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Mirefold Fen" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-37.90, 43.97],
+            [-37.83, 44.00],
+            [-37.76, 43.97],
+            [-37.78, 43.91],
+            [-37.86, 43.90],
+            [-37.90, 43.97]
+          ]
+        ]
+      }
+    }
+  ]
+}

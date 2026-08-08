@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "River Silverbeck" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-38.22, 44.18],
+          [-38.15, 44.12],
+          [-38.05, 44.08],
+          [-37.98, 44.03],
+          [-37.90, 43.97],
+          [-37.80, 43.93],
+          [-37.72, 43.96]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Otterly Brook" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-37.95, 44.20],
+          [-37.97, 44.12],
+          [-37.98, 44.03]
+        ]
+      }
+    }
+  ]
+}

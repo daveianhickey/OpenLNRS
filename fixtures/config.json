@@ -1,0 +1,269 @@
+{
+  "$schema": "../schema/config.schema.json",
+  "version": "1",
+  "region": {
+    "id": "bramblewick",
+    "name": "Bramblewick",
+    "description": "A fictional county invented to demonstrate the OpenLNRS engine.",
+    "disclaimer": "Bramblewick is a fictional place. Everything here — the geography, the strategy, the priorities — is synthetic demo content, not any real council's Local Nature Recovery Strategy.",
+    "boundary": {
+      "bbox": [-38.35, 43.82, -37.65, 44.3]
+    },
+    "sources": [
+      {
+        "name": "OpenLNRS fixture dataset",
+        "attribution": "Synthetic demo data © OpenLNRS contributors, Apache-2.0",
+        "url": "https://github.com/daveianhickey/OpenLNRS"
+      },
+      {
+        "name": "Basemap",
+        "attribution": "Blank inline style — the fixture region is entirely fictional, so there is nothing real to base-map"
+      }
+    ]
+  },
+  "map": {
+    "style": {
+      "version": 8,
+      "name": "OpenLNRS fixture blank",
+      "sources": {},
+      "layers": [
+        {
+          "id": "background",
+          "type": "background",
+          "paint": { "background-color": "#b9cfd8" }
+        }
+      ]
+    },
+    "sources": {
+      "boundary": { "type": "geojson", "data": "/data/boundary.geojson" },
+      "rivers": { "type": "geojson", "data": "/data/rivers.geojson" },
+      "woodland": { "type": "geojson", "data": "/data/woodland.geojson" },
+      "wetland": { "type": "geojson", "data": "/data/wetland.geojson" },
+      "settlements": { "type": "geojson", "data": "/data/settlements.geojson" },
+      "corridors": { "type": "geojson", "data": "/data/corridors.geojson" }
+    },
+    "layers": [
+      {
+        "id": "region-fill",
+        "type": "fill",
+        "source": "boundary",
+        "paint": { "fill-color": "#2e5339", "fill-opacity": 0.15 }
+      },
+      {
+        "id": "region-outline",
+        "type": "line",
+        "source": "boundary",
+        "paint": { "line-color": "#4c7a5c", "line-width": 2 }
+      },
+      {
+        "id": "rivers-line",
+        "type": "line",
+        "source": "rivers",
+        "layout": { "visibility": "none", "line-cap": "round", "line-join": "round" },
+        "paint": { "line-color": "#3d84c6", "line-width": 3 }
+      },
+      {
+        "id": "woodland-fill",
+        "type": "fill",
+        "source": "woodland",
+        "layout": { "visibility": "none" },
+        "paint": { "fill-color": "#2f7d3a", "fill-opacity": 0.55 }
+      },
+      {
+        "id": "wetland-fill",
+        "type": "fill",
+        "source": "wetland",
+        "layout": { "visibility": "none" },
+        "paint": { "fill-color": "#3a9d8f", "fill-opacity": 0.5 }
+      },
+      {
+        "id": "settlements-fill",
+        "type": "fill",
+        "source": "settlements",
+        "filter": ["==", ["geometry-type"], "Polygon"],
+        "layout": { "visibility": "none" },
+        "paint": { "fill-color": "#b0725a", "fill-opacity": 0.55 }
+      },
+      {
+        "id": "settlements-points",
+        "type": "circle",
+        "source": "settlements",
+        "filter": ["==", ["geometry-type"], "Point"],
+        "layout": { "visibility": "none" },
+        "paint": { "circle-color": "#b0725a", "circle-radius": 6 }
+      },
+      {
+        "id": "corridors-line",
+        "type": "line",
+        "source": "corridors",
+        "layout": { "visibility": "none", "line-cap": "round" },
+        "paint": {
+          "line-color": "#d9a441",
+          "line-width": 3,
+          "line-dasharray": [2, 1.5]
+        }
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "ch-overview",
+      "title": "A county at a turning point",
+      "body": [
+        "Bramblewick holds more nature than the map suggests: a chalk-fed river, two blocks of old woodland, a fen that once soaked up every wet winter, and a market town that grew up between them. But each of these now sits isolated, and the county's wildlife has fallen for thirty years running.",
+        "The Bramblewick Nature Recovery Strategy maps where recovery would matter most and names the practical measures — who does what, where — that would let nature reconnect across the county."
+      ],
+      "tags": ["BW-OV"],
+      "map": {
+        "center": [-37.99, 44.06],
+        "zoom": 9.3,
+        "layers": []
+      }
+    },
+    {
+      "id": "ch-silverbeck",
+      "title": "Restoring the River Silverbeck",
+      "body": [
+        "The Silverbeck rises in the northern downs and falls clear and cold through the county before it slows below Wickton. Straightened in the 1960s and fed by runoff since, it now floods faster and holds less life than any living resident remembers.",
+        "The strategy proposes re-meandering three stretches, fencing and buffering the banks, and letting the floodplain take winter water again — slowing the river down for people and wildlife alike."
+      ],
+      "tags": ["BW-M01", "BW-M02"],
+      "map": {
+        "center": [-37.97, 44.06],
+        "zoom": 10.2,
+        "layers": ["rivers-line"]
+      }
+    },
+    {
+      "id": "ch-thornholt",
+      "title": "Reconnecting Thornholt Woods",
+      "body": [
+        "Thornholt Woods was one wood within living memory. Today it is two blocks and an outlying copse, separated by open ground that woodland species will not cross. Small, isolated woods lose their species one by one — not to felling, but to arithmetic.",
+        "New hedgerows, shelterbelts and streamside tree lines would stitch the three fragments back into one functioning woodland network."
+      ],
+      "tags": ["BW-M03"],
+      "map": {
+        "center": [-38.02, 44.11],
+        "zoom": 10.4,
+        "layers": ["woodland-fill", "corridors-line"]
+      }
+    },
+    {
+      "id": "ch-mirefold",
+      "title": "Rewetting Mirefold Fen",
+      "body": [
+        "Mirefold Fen was drained in stages for a century, and the county has been paying for it since: the peat is oxidising away, the winter water that once sat harmlessly on the fen now arrives in Wickton's streets, and the fen's specialist wildlife survives only in the wettest corners.",
+        "Blocking the old drains and raising water levels would restore the fen's sponge — storing carbon, holding floodwater, and giving the county back its rarest habitat."
+      ],
+      "tags": ["BW-M04"],
+      "map": {
+        "center": [-37.83, 43.95],
+        "zoom": 10.6,
+        "layers": ["wetland-fill"]
+      }
+    },
+    {
+      "id": "ch-wickton",
+      "title": "Greener streets in Wickton",
+      "body": [
+        "Wickton is where most of Bramblewick actually lives, and it is the hardest place in the county to encounter nature. The town's parks are mown to the edge, its two culverted brooks run unseen beneath car parks, and its street trees are down to a third of their 1980 count.",
+        "The strategy backs street-by-street greening: opening up the culverted brooks, letting road verges and park edges grow, and planting the next generation of street trees now."
+      ],
+      "tags": ["BW-M05"],
+      "map": {
+        "center": [-38.04, 43.985],
+        "zoom": 11.2,
+        "layers": ["settlements-fill", "settlements-points"]
+      }
+    },
+    {
+      "id": "ch-working-lands",
+      "title": "Working lands, wilder margins",
+      "body": [
+        "Most of Bramblewick is farmed, and the strategy depends on it staying that way. Recovery here is not about taking land out of production — it is margins, hedges and corners: the least productive six percent of the farmed area doing disproportionate work for nature.",
+        "Wider field margins, restored hedgerows and new farm ponds along the mapped corridors would connect the county's habitats through its working countryside — with landowners paid for the connection they provide."
+      ],
+      "tags": ["BW-M06", "BW-M07"],
+      "map": {
+        "center": [-37.85, 44.08],
+        "zoom": 10,
+        "layers": ["corridors-line"]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "overview",
+      "kind": "baseline",
+      "label": "just here to read the strategy",
+      "title": "The Bramblewick Nature Recovery Strategy",
+      "framing": {
+        "hook": "This is Bramblewick's plan for nature recovery: where the county's wildlife stands, where recovery would matter most, and the practical measures that would get it there.",
+        "bridge": "The strategy is built from six linked pieces — a river, two habitats, a town, and the farmland that connects them. Scroll to walk through each in turn.",
+        "action": "To go deeper, revisit this strategy through the eyes of a resident, a developer, a council officer or a landowner — each path reorders these chapters around what matters most to that reader."
+      },
+      "chapters": [
+        "ch-overview",
+        "ch-silverbeck",
+        "ch-thornholt",
+        "ch-mirefold",
+        "ch-wickton",
+        "ch-working-lands"
+      ]
+    },
+    {
+      "id": "resident",
+      "kind": "audience",
+      "label": "a resident",
+      "title": "What nature recovery means for living in Bramblewick",
+      "framing": {
+        "hook": "Cleaner streets, a cooler town in summer, a river you'd let your kids paddle in, and less water in your street every winter — that is what this strategy means if you live here.",
+        "bridge": "Each of those starts with a specific place you already know. Here is what the strategy would change, starting outside your front door.",
+        "action": "Have your say when the council consults on the strategy, join a Wickton greening group, or simply pick one of these places and go and see what's there now."
+      },
+      "chapters": ["ch-wickton", "ch-silverbeck", "ch-mirefold", "ch-thornholt"]
+    },
+    {
+      "id": "developer",
+      "kind": "audience",
+      "label": "a developer",
+      "title": "What nature recovery means for building in Bramblewick",
+      "framing": {
+        "hook": "Every scheme you bring forward in Bramblewick now has to deliver measurable gains for nature. This strategy is the map of where those gains count for most — which makes it the map of where consent gets simpler.",
+        "bridge": "The strategy's mapped priorities show where off-site habitat delivery is wanted and will be welcomed. Here they are, in the order they most affect a development pipeline.",
+        "action": "Check your sites against the strategy's priority areas early, and talk to the council's ecology team before you fix a red line — schemes aligned with the mapped corridors move faster."
+      },
+      "chapters": ["ch-overview", "ch-thornholt", "ch-working-lands", "ch-wickton"]
+    },
+    {
+      "id": "council",
+      "kind": "audience",
+      "label": "a council officer",
+      "title": "Delivering the strategy inside the council",
+      "framing": {
+        "hook": "The strategy is adopted; delivery now runs through decisions your teams make every week — planning conditions, highways maintenance, flood budgets, land management contracts.",
+        "bridge": "These are the strategy's priorities in delivery order: what each measure needs from which service, starting with the ones already funded.",
+        "action": "Map each measure to a service owner and a budget line this quarter, and report progress against the strategy's measures rather than alongside them."
+      },
+      "chapters": [
+        "ch-overview",
+        "ch-mirefold",
+        "ch-silverbeck",
+        "ch-wickton",
+        "ch-working-lands"
+      ]
+    },
+    {
+      "id": "landowner",
+      "kind": "audience",
+      "label": "a landowner",
+      "title": "What the strategy pays for on your land",
+      "framing": {
+        "hook": "If you farm or manage land in Bramblewick, this strategy is a map of what public and private money will pay you to do — margins, hedges, water and trees, on your terms, without taking fields out of production.",
+        "bridge": "Payment follows the mapped priorities. Here is where your land fits, starting with the measures that pay on working farmland.",
+        "action": "Find your holding on the corridor map, then ask the county's land advice service what the mapped measures on your land would pay — before you settle next year's cropping."
+      },
+      "chapters": ["ch-working-lands", "ch-silverbeck", "ch-mirefold", "ch-thornholt"]
+    }
+  ]
+}
